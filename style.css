@@ -1,0 +1,234 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Galindo, sans-serif;
+    text-align: center;
+    background: #FBF3D5;
+}
+
+h1 {
+    background: #D6A99D;
+    color: #fff;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(214,169,157,0.3);
+    cursor: pointer;
+}
+
+button {
+    font-family: Galindo, sans-serif;
+    padding: 8px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #fff, #f8f8f8);
+    color: #D6A99D;
+    box-shadow: 0 4px 15px rgba(214,169,157,0.2);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #f8f8f8, #fff);
+    box-shadow: 0 6px 20px rgba(214,169,157,0.3);
+    transform: translateY(-2px);
+    color: #D6A99D;
+}
+
+
+/* Level dropdown styling */
+.level-dropdown {
+    font-family: Galindo, sans-serif;
+    margin: 0;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #fff, #f8f8f8);
+    color: #D6A99D;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(214,169,157,0.2);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.level-dropdown:hover {
+    background: linear-gradient(135deg, #f8f8f8, #fff);
+    box-shadow: 0 6px 20px rgba(214,169,157,0.3);
+    transform: translateY(-2px);
+}
+
+.level-dropdown:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(214,169,157,0.3);
+}
+
+.level-dropdown option {
+    background: #fff;
+    color: #D6A99D;
+    padding: 10px;
+    font-family: Galindo, sans-serif;
+}
+
+/* 8x8 grid board */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 70px);
+    grid-gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+/* Card style */
+.card {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+    background: #D6A99D;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.4s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(214,169,157,0.25);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #D6A99D;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    z-index: 2;
+}
+
+.card.flip {
+    background: #FBF3D5;
+    color: #222;
+    border: 2px solid #D6A99D;
+    transform: rotateY(180deg) scale(1.08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 4px 15px rgba(214,169,157,0.3);
+    z-index: 2;
+}
+
+.card.flip::after {
+    display: none;
+}
+
+.card span {
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 3;
+}
+.card.flip span {
+    opacity: 1;
+    transition: opacity 0.2s 0.15s;
+}
+
+.card.flip {
+    background: white;
+    color: black;
+    border: 2px solid #ccc;
+}
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+    h1 {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+        font-size: 1.5rem;
+    }
+    
+    .level-dropdown {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    
+    button {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    
+    #stats {
+        font-size: 1rem !important;
+        margin: 8px 0 !important;
+    }
+    
+    .game-board {
+        grid-gap: 8px;
+        margin: 15px auto;
+        grid-template-columns: repeat(4, 60px) !important;
+    }
+    
+    .card {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    #debugInfo {
+        font-size: 0.9rem !important;
+        margin: 15px 0 !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.3rem;
+        padding: 8px;
+    }
+    
+    .level-dropdown, button {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+    
+    #stats {
+        font-size: 0.9rem !important;
+    }
+    
+    .game-board {
+        grid-gap: 6px;
+        margin: 10px auto;
+        grid-template-columns: repeat(4, 50px) !important;
+    }
+    
+    .card {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    #debugInfo {
+        font-size: 0.8rem !important;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .game-board {
+        grid-template-columns: repeat(4, 45px) !important;
+        grid-gap: 5px;
+    }
+    
+    .card {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
